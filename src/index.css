@@ -50,13 +50,15 @@ html.lenis body {
   will-change: transform, opacity;
 }
 
-/* Elements revealed by GSAP start hidden to avoid a flash before hydration */
-[data-reveal] {
+/* Elements revealed by GSAP start hidden to avoid a flash before hydration. The
+   `js` class is set by an inline script in index.html before the first paint, so
+   prerendered copy stays visible to crawlers and to anyone without JavaScript. */
+.js [data-reveal] {
   visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
+  .js [data-reveal] {
     visibility: visible;
   }
 }

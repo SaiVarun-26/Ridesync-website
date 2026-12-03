@@ -2,6 +2,9 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
+    <!-- Runs before the first paint: marks that JS is running, so reveal animations
+         can start hidden while prerendered HTML stays visible without JavaScript. -->
+    <script>document.documentElement.classList.add("js");</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>RideSync | Ride Together. Stay Together.</title>
     <meta

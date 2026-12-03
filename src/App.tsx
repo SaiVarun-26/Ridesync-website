@@ -8,16 +8,20 @@ import DocumentPage from "@/pages/DocumentPage";
 import { chapters } from "@/config/content";
 import { site } from "@/config/site";
 import { getRoute } from "@/lib/route";
+import { loadExperience, primedExperience } from "@/lib/experienceChunk";
 
 // The story shell owns the Three.js scene. Loading it on demand keeps the
-// document pages free of that download.
-const Experience = lazy(() => import("@/components/Experience"));
+// document pages free of that download. Once it is already in memory (prerender
+// and hydration) it is used directly, so the static HTML is kept as it is.
+const LazyExperience = lazy(loadExperience);
 
 export default function App() {
   const route = getRoute();
 
   // Privacy, Terms and FAQ share the header, footer and motion, no phone story.
   if (route !== "home") return <DocumentPage page={route} />;
+
+  const Experience = primedExperience() ?? LazyExperience;
 
   return (
     <Suspense fallback={null}>
