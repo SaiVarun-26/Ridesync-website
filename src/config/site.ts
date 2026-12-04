@@ -7,7 +7,10 @@ const repo = "https://github.com/SaiVarun-26/Ridesync";
 export const site = {
   name: "RideSync",
   author: "Sai Varun",
-  /** Latest release. The Download buttons open this page. */
+  /** Full name, used by structured data. */
+  founder: "Sai Varun Tej",
+  /** Latest release, in structured data and the Download buttons. */
+  version: "1.1.0",
   apkUrl: `${repo}/releases/tag/v1.1.0`,
   githubUrl: "https://github.com/SaiVarun-26/Ridesync",
   /** The author's GitHub profile, used by the footer's Connect column. */

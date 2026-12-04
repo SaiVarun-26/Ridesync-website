@@ -20,6 +20,11 @@ primeExperience(Experience);
 
 const ORIGIN = "https://ridesync-live.vercel.app";
 
+/** Stable ids so every entity is described once and referenced elsewhere. */
+const ORG_ID = `${ORIGIN}/#organization`;
+const SITE_ID = `${ORIGIN}/#website`;
+const APP_ID = `${ORIGIN}/#software`;
+
 const home = {
   title: "RideSync | Ride Together. Stay Together.",
   description:
@@ -42,49 +47,106 @@ function faqEntity(item: FaqItem) {
   };
 }
 
+/** The project itself: who builds it, how to reach them, and its logo. */
+function organization() {
+  return {
+    "@type": "Organization",
+    "@id": ORG_ID,
+    name: "RideSync",
+    url: `${ORIGIN}/`,
+    description: home.description,
+    email: site.email,
+    logo: {
+      "@type": "ImageObject",
+      url: `${ORIGIN}/ridesync_logo.png`,
+      width: 991,
+      height: 991,
+      caption: "RideSync logo",
+    },
+    founder: { "@type": "Person", name: site.founder, url: site.profileUrl },
+    sameAs: [site.githubUrl, site.profileUrl, site.linkedinUrl],
+  };
+}
+
+/** The site as a whole, published by the organization above. */
+function website() {
+  return {
+    "@type": "WebSite",
+    "@id": SITE_ID,
+    name: "RideSync",
+    url: `${ORIGIN}/`,
+    description: home.description,
+    inLanguage: "en",
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+/** The Android app this site presents: free, open source, Android only. */
+function softwareApplication() {
+  const author = { "@type": "Person", name: site.founder, url: site.profileUrl };
+
+  return {
+    "@type": "SoftwareApplication",
+    "@id": APP_ID,
+    name: "RideSync",
+    description:
+      "RideSync is an open-source Flutter application for motorcycle group rides featuring live rider tracking, route synchronization and ride summaries.",
+    applicationCategory: "NavigationApplication",
+    applicationSubCategory: "Maps & Navigation",
+    operatingSystem: "Android",
+    softwareVersion: site.version,
+    url: `${ORIGIN}/`,
+    downloadUrl: site.apkUrl,
+    author,
+    creator: author,
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": SITE_ID },
+    sameAs: [site.githubUrl],
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+    },
+  };
+}
+
+function graph(...nodes: object[]) {
+  return [{ "@context": "https://schema.org", "@graph": nodes }];
+}
+
 function structuredData(path: string) {
   const url = `${ORIGIN}${path}`;
 
   if (path === "/") {
-    return [
-      {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "RideSync",
-        applicationCategory: "TravelApplication",
-        operatingSystem: "Android",
-        url: `${ORIGIN}/`,
-        downloadUrl: site.apkUrl,
-        description: home.description,
-        author: { "@type": "Person", name: site.author },
-        sameAs: [site.githubUrl],
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      },
-    ];
+    return graph(organization(), website(), softwareApplication());
   }
 
   if (path === "/faq") {
-    return [
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        url,
-        mainEntity: (docs.faq.faqs ?? []).map(faqEntity),
-      },
-    ];
+    return graph(organization(), website(), {
+      "@type": "FAQPage",
+      "@id": `${url}#webpage`,
+      name: docs.faq.metaTitle,
+      description: docs.faq.description,
+      url,
+      isPartOf: { "@id": SITE_ID },
+      publisher: { "@id": ORG_ID },
+      inLanguage: "en",
+      mainEntity: (docs.faq.faqs ?? []).map(faqEntity),
+    });
   }
 
   const doc = path === "/terms" ? docs.terms : docs.privacy;
-  return [
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      name: doc.metaTitle,
-      description: doc.description,
-      url,
-      isPartOf: { "@type": "WebSite", name: "RideSync", url: `${ORIGIN}/` },
-    },
-  ];
+  return graph(organization(), website(), {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    name: doc.metaTitle,
+    description: doc.description,
+    url,
+    isPartOf: { "@id": SITE_ID },
+    publisher: { "@id": ORG_ID },
+    inLanguage: "en",
+  });
 }
 
 export interface RouteHead {
