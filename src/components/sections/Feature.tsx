@@ -121,7 +121,7 @@ export default function Feature({ pose, chapter, children, heightVh }: FeaturePr
               <p
                 ref={captionRef}
                 aria-live="polite"
-                className="mt-6 h-6 text-sm uppercase tracking-[0.18em] text-brand lg:mt-8"
+                className="mt-6 h-6 text-sm uppercase tracking-[0.18em] text-[#8a5cff] lg:mt-8"
               />
             )}
             {children && (

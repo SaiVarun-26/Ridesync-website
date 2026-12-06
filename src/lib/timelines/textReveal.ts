@@ -24,6 +24,7 @@ export function splitReveal(el: HTMLElement, opts: RevealOptions = {}) {
   SplitText.create(el, {
     type: "lines,words",
     mask: "lines",
+    aria: "none",
     autoSplit: true,
     linesClass: "split-line",
     onSplit(self) {
