@@ -50,6 +50,7 @@ export default function FinalCta() {
         <img
           src="/ridesync_logo.webp"
           alt=""
+          aria-hidden="true"
           width={991}
           height={991}
           loading="lazy"

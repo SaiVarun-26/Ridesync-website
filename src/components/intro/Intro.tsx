@@ -423,6 +423,7 @@ export default function Intro() {
         ref={logoRef}
         src="/ridesync_logo.webp"
         alt=""
+        aria-hidden="true"
         fetchPriority="high"
         width={991}
         height={991}

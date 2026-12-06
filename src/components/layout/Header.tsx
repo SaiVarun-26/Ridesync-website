@@ -11,6 +11,7 @@ export function Logo({ className = "", size = 38 }: { className?: string; size?:
       <img
         src="/ridesync_logo.webp"
         alt=""
+        aria-hidden="true"
         fetchPriority="high"
         width={size}
         height={size}
@@ -54,7 +55,7 @@ export default function Header({ immediate = false }: { immediate?: boolean }) {
         <a href={onHome ? "#top" : "/"} aria-label="RideSync home">
           <Logo />
         </a>
-        <nav className="flex items-center gap-6 text-sm text-white/70">
+        <nav aria-label="Primary" className="flex items-center gap-6 text-sm text-white/70">
           <a href={site.githubUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
             GitHub
           </a>
