@@ -54,6 +54,7 @@ export default function FinalCta() {
           height={991}
           loading="lazy"
           decoding="async"
+          fetchPriority="low"
           className="block shrink-0 select-none object-contain"
           style={{ width: "clamp(52px, 6.4vw, 96px)", height: "auto" }}
         />

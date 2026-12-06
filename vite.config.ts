@@ -13,6 +13,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
+          react: ["react", "react-dom"],
           three: ["three"],
           gsap: ["gsap", "lenis"],
         },

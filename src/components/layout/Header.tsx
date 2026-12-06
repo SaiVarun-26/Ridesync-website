@@ -11,6 +11,7 @@ export function Logo({ className = "", size = 38 }: { className?: string; size?:
       <img
         src="/ridesync_logo.webp"
         alt=""
+        fetchPriority="high"
         width={size}
         height={size}
         decoding="async"
