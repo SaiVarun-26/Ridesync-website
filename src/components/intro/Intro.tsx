@@ -421,7 +421,7 @@ export default function Intro() {
       <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full" />
       <img
         ref={logoRef}
-        src="/ridesync_logo.png"
+        src="/ridesync_logo.webp"
         alt=""
         width={991}
         height={991}

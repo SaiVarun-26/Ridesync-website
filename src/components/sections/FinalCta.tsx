@@ -48,7 +48,7 @@ export default function FinalCta() {
     >
       <div className="flex flex-col items-center gap-5 sm:flex-row sm:gap-7">
         <img
-          src="/ridesync_logo.png"
+          src="/ridesync_logo.webp"
           alt=""
           width={991}
           height={991}

@@ -58,7 +58,7 @@ function organization() {
     email: site.email,
     logo: {
       "@type": "ImageObject",
-      url: `${ORIGIN}/ridesync_logo.png`,
+      url: `${ORIGIN}/ridesync_logo.webp`,
       width: 991,
       height: 991,
       caption: "RideSync logo",
