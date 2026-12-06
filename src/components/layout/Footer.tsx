@@ -27,6 +27,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { label: "Changelog", href: site.changelogUrl },
       { label: "Privacy Policy", href: site.privacyUrl },
       { label: "Terms of Service", href: site.termsUrl },
+      { label: "FAQ", href: site.faqUrl },
     ],
   },
   {
