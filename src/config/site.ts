@@ -26,6 +26,30 @@ export const site = {
   faqUrl: "/faq",
 } as const;
 
+/** 1200x630 social cards, one per public route. Absolute at render time. */
+export const socialCards = {
+  "/": {
+    image: "/og-image.png",
+    alt: "RideSync — Ride Together. Stay Connected.",
+  },
+  "/faq": {
+    image: "/og-faq.png",
+    alt: "RideSync — Frequently Asked Questions",
+  },
+  "/privacy": {
+    image: "/og-privacy.png",
+    alt: "RideSync — Privacy Policy",
+  },
+  "/terms": {
+    image: "/og-terms.png",
+    alt: "RideSync — Terms of Service",
+  },
+} as const;
+
+export function socialFor(path: string) {
+  return socialCards[path as keyof typeof socialCards] ?? socialCards["/"];
+}
+
 export const colors = {
   brand: "#7c4dff",
   pink: "#ff4d9d",

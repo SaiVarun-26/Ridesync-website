@@ -14,7 +14,7 @@ import Experience from "./components/Experience";
 import { primeExperience } from "./lib/experienceChunk";
 import { setPrerenderPath } from "./lib/route";
 import { docs, type FaqItem, type Paragraph } from "./config/legal";
-import { site } from "./config/site";
+import { site, socialFor } from "./config/site";
 
 primeExperience(Experience);
 
@@ -153,6 +153,9 @@ export interface RouteHead {
   title: string;
   description: string;
   url: string;
+  /** Absolute social preview image and its accessible description. */
+  image: string;
+  imageAlt: string;
   /** Serialised JSON-LD blocks, ready to drop into the document head. */
   jsonLd: string[];
 }
@@ -166,6 +169,7 @@ function metaFor(path: string) {
 
 export function renderRoute(path: string): { html: string; head: RouteHead } {
   const meta = metaFor(path);
+  const card = socialFor(meta.path);
 
   setPrerenderPath(path);
   const html = renderToString(<App />);
@@ -176,6 +180,8 @@ export function renderRoute(path: string): { html: string; head: RouteHead } {
       title: meta.title,
       description: meta.description,
       url: `${ORIGIN}${meta.path === "/" ? "/" : meta.path}`,
+      image: `${ORIGIN}${card.image}`,
+      imageAlt: card.alt,
       // Escape `<` so the payload can never close the script tag early.
       jsonLd: structuredData(path).map((block) =>
         JSON.stringify(block).replace(/</g, "\\u003c"),

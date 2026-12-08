@@ -80,8 +80,12 @@ function renderPage(template, { html, head }) {
     ["property", "og:title", head.title],
     ["property", "og:description", head.description],
     ["property", "og:url", head.url],
+    ["property", "og:image", head.image],
+    ["property", "og:image:alt", head.imageAlt],
     ["name", "twitter:title", head.title],
     ["name", "twitter:description", head.description],
+    ["name", "twitter:image", head.image],
+    ["name", "twitter:image:alt", head.imageAlt],
   ];
 
   for (const [attr, key, content] of metas) {
