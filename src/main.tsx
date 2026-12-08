@@ -1,14 +1,18 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
-import { inject } from "@vercel/analytics";
 import App from "./App";
 import { primeExperience } from "./lib/experienceChunk";
+import { primeDocumentPage } from "./lib/documentChunk";
 import { getRoute } from "./lib/route";
 import "./index.css";
 
-// Vercel Web Analytics. Injects a deferred, non-blocking page-view tracker in
-// production and no-ops in local development, so the intro timeline and WebGL
-// experience are untouched.
-inject();
+// Vercel Web Analytics. Loaded after the page has painted, as its own chunk, so
+// neither the intro timeline nor the first-screen JavaScript waits for it.
+const loadAnalytics = () =>
+  import("@vercel/analytics")
+    .then(({ inject }) => inject())
+    .catch(() => {});
+if (document.readyState === "complete") loadAnalytics();
+else window.addEventListener("load", loadAnalytics, { once: true });
 
 // StrictMode is intentionally off: the intro owns WebGL contexts and a timeline
 // that must start exactly once.
@@ -28,5 +32,8 @@ if (!container.firstChild) {
 } else {
   // Privacy, Terms and FAQ never render the story shell, so they hydrate straight
   // away and never download Three.js.
-  hydrateRoot(container, <App />);
+  import("@/pages/DocumentPage").then(({ default: DocumentPage }) => {
+    primeDocumentPage(DocumentPage);
+    hydrateRoot(container, <App />);
+  });
 }

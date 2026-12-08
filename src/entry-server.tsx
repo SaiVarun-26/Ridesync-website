@@ -11,12 +11,15 @@
 import { renderToString } from "react-dom/server";
 import App from "./App";
 import Experience from "./components/Experience";
+import DocumentPage from "./pages/DocumentPage";
 import { primeExperience } from "./lib/experienceChunk";
+import { primeDocumentPage } from "./lib/documentChunk";
 import { setPrerenderPath } from "./lib/route";
 import { docs, type FaqItem, type Paragraph } from "./config/legal";
 import { site, socialFor } from "./config/site";
 
 primeExperience(Experience);
+primeDocumentPage(DocumentPage);
 
 const ORIGIN = "https://ridesync-live.vercel.app";
 
