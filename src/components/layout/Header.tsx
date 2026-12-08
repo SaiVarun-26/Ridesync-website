@@ -9,7 +9,7 @@ export function Logo({ className = "", size = 38 }: { className?: string; size?:
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
       <img
-        src="/ridesync_logo.webp"
+        src="/ridesync_logo-96.png"
         alt=""
         aria-hidden="true"
         fetchPriority="high"
