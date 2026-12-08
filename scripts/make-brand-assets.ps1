@@ -70,6 +70,7 @@ $f32 = New-Icon 32 1.12 "" "public\favicon-32.png"
 $f48 = New-Icon 48 1.12 "" "public\favicon-48.png"
 $null = New-Icon 180 0.78 "#000000" "public\apple-touch-icon.png"
 $null = New-Icon 192 1.0 "" "public\icon-192.png"
+$null = New-Icon 192 0.62 "#000000" "public\icon-maskable-192.png"
 $null = New-Icon 512 1.0 "" "public\icon-512.png"
 $null = New-Icon 512 0.62 "#000000" "public\icon-maskable-512.png"
 
