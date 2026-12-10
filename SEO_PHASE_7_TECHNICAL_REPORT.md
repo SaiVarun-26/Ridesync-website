@@ -58,11 +58,13 @@ because both copies are equally reachable.
 Fix: permanent redirects in `vercel.json`, checked before the rewrites.
 
 ```
-/index.html   -> /      301
-/privacy.html -> /privacy 301
-/terms.html   -> /terms   301
-/faq.html     -> /faq     301
+/index.html   -> /          308
+/privacy.html -> /privacy   308
+/terms.html   -> /terms     308
+/faq.html     -> /faq       308
 ```
+
+Vercel sends 308 (permanent redirect, method preserved). Confirmed live.
 
 The rewrites still serve the files internally, so the app, the prerendered markup and the
 animations are untouched.
