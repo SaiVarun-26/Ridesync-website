@@ -46,7 +46,7 @@ const privacy: Doc = {
   subtitle: "Last Updated: November 2026",
   metaTitle: "Privacy Policy | RideSync Group Ride App",
   description:
-    "How the RideSync website handles information. It is an informational landing page for the open-source motorcycle group ride tracking app and collects no personal data.",
+    "How the RideSync website handles information. This informational landing page for the open-source motorcycle group ride app collects no personal data.",
   path: "/privacy",
   intro: [
     "RideSync is an open-source Flutter app for motorcycle group rides, created by Sai Varun Tej.",
