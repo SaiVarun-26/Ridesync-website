@@ -29,9 +29,9 @@ const SITE_ID = `${ORIGIN}/#website`;
 const APP_ID = `${ORIGIN}/#software`;
 
 const home = {
-  title: "RideSync | Ride Together. Stay Together.",
+  title: "RideSync | Motorcycle Group Ride Tracking & Navigation",
   description:
-    "RideSync is an open-source Flutter application for motorcycle group rides with live location sharing, intelligent route tracking, and ride summaries.",
+    "RideSync is an open-source Flutter app for motorcycle group rides. Track riders live on one map, follow group navigation and review every ride.",
   path: "/",
 };
 

@@ -3,7 +3,7 @@
 export const hero = {
   titleTop: "Ride Together.",
   titleBottom: "Stay Connected.",
-  body: "Real-time rider tracking built for solo riders and riding groups.",
+  body: "Open-source Flutter app for motorcycle group rides: live rider tracking, shared routes and ride summaries.",
 };
 
 export interface Chapter {
@@ -36,7 +36,7 @@ export const chapters = {
     captions: ["Host a room.", "Join with a code.", "Get ready together."],
     eyebrow: "Group rides",
     title: "Ride together in real time.",
-    line: "Share a code. Everyone is in.",
+    line: "Share a code. Riders tracked live.",
   },
   solo: {
     screens: [5, 6, 7, 8, 9],
@@ -57,7 +57,7 @@ export const chapters = {
     drift: 0.05,
     eyebrow: "Ride history",
     title: "Every ride becomes a memory.",
-    line: "Rename it anytime.",
+    line: "Route history, saved per ride.",
   },
   profile: {
     screens: [13],

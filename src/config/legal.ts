@@ -44,13 +44,13 @@ const privacy: Doc = {
   title: "Privacy Policy",
   navLabel: "Privacy",
   subtitle: "Last Updated: November 2026",
-  metaTitle: "Privacy Policy | RideSync",
+  metaTitle: "Privacy Policy | RideSync Group Ride App",
   description:
-    "How RideSync handles information. The website is an informational landing page that does not require accounts or collect personal information.",
+    "How the RideSync website handles information. It is an informational landing page for the open-source motorcycle group ride tracking app and collects no personal data.",
   path: "/privacy",
   intro: [
-    "RideSync is an open-source project created by Sai Varun Tej.",
-    "The RideSync website is an informational landing page. It does not require user accounts or collect personal information.",
+    "RideSync is an open-source Flutter app for motorcycle group rides, created by Sai Varun Tej.",
+    "The RideSync website is an informational landing page for that app. It does not require user accounts or collect personal information.",
   ],
   sections: [
     {
@@ -79,7 +79,7 @@ const privacy: Doc = {
       blocks: [
         {
           kind: "text",
-          body: "The website contains links to GitHub, LinkedIn and email. Those services are governed by their own privacy policies.",
+          body: "The website links to GitHub, LinkedIn and email. Those services are governed by their own privacy policies.",
         },
       ],
     },
@@ -107,9 +107,9 @@ const terms: Doc = {
   title: "Terms of Service",
   navLabel: "Terms",
   subtitle: "Last Updated: November 2026",
-  metaTitle: "Terms of Service | RideSync",
+  metaTitle: "Terms of Service | RideSync Group Ride App",
   description:
-    "The terms that apply to the RideSync website and the open-source RideSync application.",
+    "The terms that apply to the RideSync website and the open-source RideSync Flutter app for motorcycle group ride tracking and navigation.",
   path: "/terms",
   intro: [],
   sections: [
@@ -118,7 +118,7 @@ const terms: Doc = {
       blocks: [
         {
           kind: "text",
-          body: "RideSync exists to showcase the project, provide documentation and distribute releases.",
+          body: "RideSync exists to showcase the open-source motorcycle group ride app, provide documentation and distribute releases.",
         },
       ],
     },
@@ -176,27 +176,37 @@ const faq: Doc = {
   title: "Frequently Asked Questions",
   navLabel: "FAQ",
   subtitle: "Answers about RideSync",
-  metaTitle: "FAQ | RideSync",
+  metaTitle: "FAQ | RideSync Motorcycle Group Ride Tracking App",
   description:
-    "Answers about RideSync: what it is, whether it is free, supported platforms, ride data and how to contribute.",
+    "Answers about RideSync: motorcycle group ride tracking, live location sharing, supported platforms, ride data, licensing and how to contribute.",
   path: "/faq",
-  intro: [],
+  intro: [
+    "RideSync is an open-source Flutter app for motorcycle group rides. It shares live rider locations, gives the group one navigation view and keeps the record of every ride.",
+  ],
   faqs: [
     {
       q: "What is RideSync?",
-      a: "RideSync is an open-source Flutter application built for motorcycle group rides. It provides live rider tracking, intelligent route sharing and ride summaries.",
+      a: "RideSync is an open-source Flutter app for motorcycle group rides. It gives live rider tracking, group navigation and a summary of every ride.",
+    },
+    {
+      q: "How does motorcycle group ride tracking work?",
+      a: "One rider hosts a ride room and shares its join code. Every rider who joins appears on the same live map, so the whole group sees where the others are while the ride runs.",
+    },
+    {
+      q: "Can I use RideSync for solo rides?",
+      a: "Yes. A solo ride needs no room or code. Choose guided navigation along a route or free roam, then track the ride as it happens.",
     },
     {
       q: "Is RideSync free?",
-      a: "Yes. RideSync is completely free and open source.",
+      a: "Yes. RideSync is completely free and open source. The code is public on GitHub.",
     },
     {
       q: "Which platforms are supported?",
-      a: "Currently Android.",
+      a: "RideSync runs on Android today. An iOS build is not available yet.",
     },
     {
       q: "Does RideSync collect ride data?",
-      a: "The website does not collect ride data. Any future in-app data collection will be clearly documented inside the application.",
+      a: "The website does not collect ride data. A ride room shares location only while the group rides. Any future in-app data collection will be clearly documented inside the app.",
     },
     {
       q: "Can I contribute?",
