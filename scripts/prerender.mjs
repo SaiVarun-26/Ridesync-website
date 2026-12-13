@@ -81,6 +81,7 @@ function renderPage(template, { html, head }) {
     ["property", "og:description", head.description],
     ["property", "og:url", head.url],
     ["property", "og:image", head.image],
+    ["property", "og:image:secure_url", head.image],
     ["property", "og:image:alt", head.imageAlt],
     ["name", "twitter:title", head.title],
     ["name", "twitter:description", head.description],
@@ -97,6 +98,12 @@ function renderPage(template, { html, head }) {
       `${attr}="${key}"`,
     );
   }
+
+  // Language alternates point at the page itself: the site ships one language.
+  page = page.replace(
+    /<link\s+rel="alternate"\s+hreflang="(en|x-default)"\s+href="[^"]*"\s*\/>/g,
+    (_match, lang) => `<link rel="alternate" hreflang="${lang}" href="${escapeHtml(head.url)}" />`,
+  );
 
   const jsonLd = head.jsonLd
     .map((block) => `    <script type="application/ld+json">${block}</script>`)
