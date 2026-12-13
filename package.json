@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "seo:audit": "node scripts/seo-audit.mjs",
-    "seo:metadata": "node scripts/metadata-audit.mjs"
+    "seo:metadata": "node scripts/metadata-audit.mjs",
+    "audit:runtime": "node scripts/runtime-audit.mjs",
+    "audit:preview": "node scripts/preview-static.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
