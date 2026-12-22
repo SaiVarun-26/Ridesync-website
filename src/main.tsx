@@ -14,6 +14,17 @@ const loadAnalytics = () =>
 if (document.readyState === "complete") loadAnalytics();
 else window.addEventListener("load", loadAnalytics, { once: true });
 
+// Seasonal winter overlay. A separate, self-mounting layer that sits above the
+// site: it reads no app state and changes none, and it loads after the page so
+// it never competes with the first screen. Remove these lines and the site runs
+// exactly as it did before.
+const loadWinter = () =>
+  import("./winter")
+    .then((m) => m.startWinter())
+    .catch(() => {});
+if (document.readyState === "complete") loadWinter();
+else window.addEventListener("load", loadWinter, { once: true });
+
 // StrictMode is intentionally off: the intro owns WebGL contexts and a timeline
 // that must start exactly once.
 const container = document.getElementById("root")!;
