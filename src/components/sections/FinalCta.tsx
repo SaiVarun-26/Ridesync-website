@@ -50,7 +50,6 @@ export default function FinalCta() {
         <img
           src="/ridesync_logo.webp"
           alt=""
-          aria-hidden="true"
           width={991}
           height={991}
           loading="lazy"
@@ -77,7 +76,7 @@ export default function FinalCta() {
           GitHub
         </Button>
       </div>
-      <p ref={footerRef} className="invisible mt-12 text-xs text-white/35">
+      <p ref={footerRef} className="invisible mt-12 text-xs text-white/50">
         RideSync is open source. Ride safe.
       </p>
     </section>

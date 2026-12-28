@@ -22,6 +22,8 @@ export const site = {
   docsUrl: `${repo}#readme`,
   changelogUrl: `${repo}/releases`,
   /** Document pages rendered by this site. */
+  featuresUrl: "/features",
+  guideUrl: "/group-riding-guide",
   privacyUrl: "/privacy",
   termsUrl: "/terms",
   faqUrl: "/faq",
@@ -32,6 +34,14 @@ export const socialCards = {
   "/": {
     image: "/og-image.png",
     alt: "RideSync — Ride Together. Stay Connected.",
+  },
+  "/features": {
+    image: "/og-features.png",
+    alt: "RideSync — Motorcycle Group Ride Features",
+  },
+  "/group-riding-guide": {
+    image: "/og-guide.png",
+    alt: "RideSync — How to Plan a Motorcycle Group Ride",
   },
   "/faq": {
     image: "/og-faq.png",

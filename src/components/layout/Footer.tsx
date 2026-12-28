@@ -14,7 +14,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Product",
     links: [
-      { label: "Features", href: "#ride" },
+      { label: "Features", href: site.featuresUrl },
       { label: "How It Works", href: "#host" },
       { label: "Download", href: site.apkUrl },
     ],
@@ -25,9 +25,10 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { label: "GitHub", href: site.githubUrl },
       { label: "Documentation", href: site.docsUrl },
       { label: "Changelog", href: site.changelogUrl },
+      { label: "Group Riding Guide", href: site.guideUrl },
+      { label: "FAQ", href: site.faqUrl },
       { label: "Privacy Policy", href: site.privacyUrl },
       { label: "Terms of Service", href: site.termsUrl },
-      { label: "FAQ", href: site.faqUrl },
     ],
   },
   {
@@ -261,7 +262,7 @@ export default function Footer() {
               <br />
               Ride smarter.
             </p>
-            <p className="mt-3 text-[13px] text-white/35">Created by {site.author}.</p>
+            <p className="mt-3 text-[13px] text-white/50">Created by {site.author}.</p>
             <p className="mt-6 inline-flex items-center rounded-full border border-white/10 px-3.5 py-1.5 text-xs text-white/60">
               Open Source
             </p>
@@ -269,7 +270,7 @@ export default function Footer() {
 
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <h3 className="text-xs uppercase tracking-[0.18em] text-white/35">{col.title}</h3>
+              <p className="text-xs uppercase tracking-[0.18em] text-white/50">{col.title}</p>
               <ul className="mt-6 space-y-3.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
@@ -285,11 +286,11 @@ export default function Footer() {
 
         <div ref={bottomRef} className="mt-20 lg:mt-28">
           <div className="h-px w-full bg-white/10" />
-          <div className="mt-7 flex flex-col gap-4 text-[13px] text-white/40 sm:flex-row sm:items-start sm:justify-between">
+          <div className="mt-7 flex flex-col gap-4 text-[13px] text-white/50 sm:flex-row sm:items-start sm:justify-between">
             <p>© 2026 RideSync</p>
             <div className="space-y-1.5 sm:text-right">
               <p>Designed &amp; Developed by {site.author}</p>
-              <p className="text-white/30">Built with Flutter • Firebase • React • GSAP</p>
+              <p>Built with Flutter • Firebase • React • GSAP</p>
             </div>
           </div>
         </div>

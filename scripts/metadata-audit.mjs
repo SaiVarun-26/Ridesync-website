@@ -18,6 +18,8 @@ const ORIGIN = "https://ridesync-live.vercel.app";
 
 const routes = [
   { path: "/", file: "index.html" },
+  { path: "/features", file: "features.html" },
+  { path: "/group-riding-guide", file: "group-riding-guide.html" },
   { path: "/faq", file: "faq.html" },
   { path: "/privacy", file: "privacy.html" },
   { path: "/terms", file: "terms.html" },

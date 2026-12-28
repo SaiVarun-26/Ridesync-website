@@ -13,14 +13,14 @@ import { loadDocumentPage, primedDocumentPage } from "@/lib/documentChunk";
 // and hydration) it is used directly, so the static HTML is kept as it is.
 const LazyExperience = lazy(loadExperience);
 
-// Document copy and its long-form layout are only needed on /privacy, /terms and
-// /faq, so they stay out of the home page's initial download.
+// Document copy and its long-form layout are only needed on the document pages, so
+// they stay out of the home page's initial download.
 const LazyDocumentPage = lazy(loadDocumentPage);
 
 export default function App() {
   const route = getRoute();
 
-  // Privacy, Terms and FAQ share the header, footer and motion, no phone story.
+  // Every other page shares the header, footer and motion, no phone story.
   if (route !== "home") {
     const DocumentPage = primedDocumentPage() ?? LazyDocumentPage;
     return (

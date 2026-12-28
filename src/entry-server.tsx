@@ -15,7 +15,7 @@ import DocumentPage from "./pages/DocumentPage";
 import { primeExperience } from "./lib/experienceChunk";
 import { primeDocumentPage } from "./lib/documentChunk";
 import { setPrerenderPath } from "./lib/route";
-import { docs, type FaqItem, type Paragraph } from "./config/legal";
+import { docs, getDoc, type Doc, type FaqItem, type Paragraph } from "./config/legal";
 import { site, socialFor } from "./config/site";
 
 primeExperience(Experience);
@@ -29,13 +29,21 @@ const SITE_ID = `${ORIGIN}/#website`;
 const APP_ID = `${ORIGIN}/#software`;
 
 const home = {
-  title: "RideSync | Motorcycle Group Ride Tracking & Navigation",
+  title: "RideSync: Motorcycle Group Ride App with Live Tracking",
   description:
-    "RideSync is an open-source Flutter app for motorcycle group rides. Track riders live on one map, follow group navigation and review every ride.",
+    "Free, open-source Android app for motorcycle group rides. See every rider live on one map, follow a shared route and replay each ride.",
   path: "/",
+  /** Date of the last real content change. Feeds the sitemap. */
+  updated: "2026-12-28",
 };
 
-export const ROUTES = ["/", "/privacy", "/terms", "/faq"] as const;
+const publicDocs: Doc[] = Object.values(docs);
+
+/** Indexable pages. The sitemap is written from this list. */
+export const PAGES = [home, ...publicDocs].map(({ path, updated }) => ({ path, updated }));
+
+/** Rendered to 404.html, which the host serves for unknown addresses. */
+export const NOT_FOUND = "/404";
 
 /** Flattens a paragraph (plain string or linked fragments) to its text. */
 function plain(body: Paragraph): string {
@@ -77,6 +85,7 @@ function website() {
     "@type": "WebSite",
     "@id": SITE_ID,
     name: "RideSync",
+    alternateName: "RideSync Motorcycle Group Ride App",
     url: `${ORIGIN}/`,
     description: home.description,
     inLanguage: "en",
@@ -84,22 +93,37 @@ function website() {
   };
 }
 
+const author = { "@type": "Person", name: site.founder, url: site.profileUrl };
+
 /** The Android app this site presents: free, open source, Android only. */
-function softwareApplication() {
-  const author = { "@type": "Person", name: site.founder, url: site.profileUrl };
+function mobileApplication() {
+  const screenshots = (docs.features.sections ?? []).flatMap((section) => section.figure ?? []);
 
   return {
-    "@type": "SoftwareApplication",
+    "@type": "MobileApplication",
     "@id": APP_ID,
     name: "RideSync",
     description:
-      "RideSync is an open-source Flutter application for motorcycle group rides featuring live rider tracking, route synchronization and ride summaries.",
-    applicationCategory: "NavigationApplication",
+      "RideSync is a free, open-source Android app for motorcycle group rides with live rider tracking, group navigation and ride summaries.",
+    applicationCategory: "TravelApplication",
     applicationSubCategory: "Maps & Navigation",
     operatingSystem: "Android",
     softwareVersion: site.version,
     url: `${ORIGIN}/`,
     downloadUrl: `${ORIGIN}${site.apkUrl}`,
+    installUrl: `${ORIGIN}${site.apkUrl}`,
+    releaseNotes: site.changelogUrl,
+    softwareHelp: { "@type": "CreativeWork", url: `${ORIGIN}${docs.faq.path}` },
+    license: `${site.githubUrl}/blob/main/LICENSE`,
+    isAccessibleForFree: true,
+    featureList: (docs.features.sections ?? []).slice(0, 6).map((section) => section.heading),
+    screenshot: screenshots.map((figure) => ({
+      "@type": "ImageObject",
+      url: `${ORIGIN}${figure.src}`,
+      width: 738,
+      height: 1600,
+      caption: figure.alt,
+    })),
     author,
     creator: author,
     publisher: { "@id": ORG_ID },
@@ -114,42 +138,67 @@ function softwareApplication() {
   };
 }
 
-function graph(...nodes: object[]) {
-  return [{ "@context": "https://schema.org", "@graph": nodes }];
+/** Home > page, matching the "Back to RideSync" link on every document page. */
+function breadcrumbs(doc: Doc) {
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${ORIGIN}${doc.path}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "RideSync", item: `${ORIGIN}/` },
+      { "@type": "ListItem", position: 2, name: doc.navLabel, item: `${ORIGIN}${doc.path}` },
+    ],
+  };
 }
 
-function structuredData(path: string) {
-  const url = `${ORIGIN}${path}`;
-
-  if (path === "/") {
-    return graph(organization(), website(), softwareApplication());
-  }
-
-  if (path === "/faq") {
-    return graph(organization(), website(), {
-      "@type": "FAQPage",
-      "@id": `${url}#webpage`,
-      name: docs.faq.metaTitle,
-      description: docs.faq.description,
-      url,
-      isPartOf: { "@id": SITE_ID },
-      publisher: { "@id": ORG_ID },
-      inLanguage: "en",
-      mainEntity: (docs.faq.faqs ?? []).flatMap((group) => group.items).map(faqEntity),
-    });
-  }
-
-  const doc = path === "/terms" ? docs.terms : docs.privacy;
-  return graph(organization(), website(), {
-    "@type": "WebPage",
+/** The document page itself, with the extra properties its kind allows. */
+function webPage(doc: Doc) {
+  const url = `${ORIGIN}${doc.path}`;
+  return {
+    "@type": doc.faqs ? "FAQPage" : "WebPage",
     "@id": `${url}#webpage`,
     name: doc.metaTitle,
     description: doc.description,
     url,
     isPartOf: { "@id": SITE_ID },
     publisher: { "@id": ORG_ID },
+    breadcrumb: { "@id": `${url}#breadcrumb` },
+    primaryImageOfPage: { "@type": "ImageObject", url: `${ORIGIN}${socialFor(doc.path).image}` },
+    dateModified: doc.updated,
     inLanguage: "en",
-  });
+    ...(doc === docs.features ? { about: { "@id": APP_ID } } : {}),
+    ...(doc.faqs
+      ? { mainEntity: doc.faqs.flatMap((group) => group.items).map(faqEntity) }
+      : {}),
+  };
+}
+
+/** Article details for the guide: who wrote it, and when it last changed. */
+function article(doc: Doc) {
+  const url = `${ORIGIN}${doc.path}`;
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: doc.title,
+    description: doc.description,
+    image: [`${ORIGIN}${socialFor(doc.path).image}`],
+    datePublished: "2026-12-28",
+    dateModified: doc.updated,
+    author,
+    publisher: { "@id": ORG_ID },
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    inLanguage: "en",
+  };
+}
+
+function structuredData(path: string) {
+  const nodes: object[] = [organization(), website()];
+  const doc = publicDocs.find((entry) => entry.path === path);
+
+  if (doc) nodes.push(webPage(doc), breadcrumbs(doc));
+  if (doc?.article) nodes.push(article(doc));
+  if (path === home.path || doc === docs.features) nodes.push(mobileApplication());
+
+  return [{ "@context": "https://schema.org", "@graph": nodes }];
 }
 
 export interface RouteHead {
@@ -166,7 +215,7 @@ export interface RouteHead {
 /** Title and description for a route: the home copy, or the document's own meta. */
 function metaFor(path: string) {
   if (path === home.path) return home;
-  const doc = path === "/terms" ? docs.terms : path === "/faq" ? docs.faq : docs.privacy;
+  const doc = publicDocs.find((entry) => entry.path === path) ?? getDoc("notFound");
   return { title: doc.metaTitle, description: doc.description, path: doc.path };
 }
 
@@ -182,7 +231,7 @@ export function renderRoute(path: string): { html: string; head: RouteHead } {
     head: {
       title: meta.title,
       description: meta.description,
-      url: `${ORIGIN}${meta.path === "/" ? "/" : meta.path}`,
+      url: `${ORIGIN}${meta.path}`,
       image: `${ORIGIN}${card.image}`,
       imageAlt: card.alt,
       // Escape `<` so the payload can never close the script tag early.

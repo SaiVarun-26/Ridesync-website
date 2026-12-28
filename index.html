@@ -6,14 +6,10 @@
          can start hidden while prerendered HTML stays visible without JavaScript. -->
     <script>document.documentElement.classList.add("js");</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>RideSync | Motorcycle Group Ride Tracking &amp; Navigation</title>
+    <title>RideSync: Motorcycle Group Ride App with Live Tracking</title>
     <meta
       name="description"
-      content="RideSync is an open-source Flutter app for motorcycle group rides. Track riders live on one map, follow group navigation and review every ride."
-    />
-    <meta
-      name="keywords"
-      content="RideSync, motorcycle group ride app, group ride tracking, group navigation, Flutter app, open source ride app, live location sharing"
+      content="Free, open-source Android app for motorcycle group rides. See every rider live on one map, follow a shared route and replay each ride."
     />
     <meta name="author" content="Sai Varun Tej" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -41,10 +37,10 @@
     <meta property="og:site_name" content="RideSync" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://ridesync-live.vercel.app/" />
-    <meta property="og:title" content="RideSync | Motorcycle Group Ride Tracking &amp; Navigation" />
+    <meta property="og:title" content="RideSync: Motorcycle Group Ride App with Live Tracking" />
     <meta
       property="og:description"
-      content="RideSync is an open-source Flutter app for motorcycle group rides. Track riders live on one map, follow group navigation and review every ride."
+      content="Free, open-source Android app for motorcycle group rides. See every rider live on one map, follow a shared route and replay each ride."
     />
     <meta property="og:image" content="https://ridesync-live.vercel.app/og-image.png" />
     <meta property="og:image:secure_url" content="https://ridesync-live.vercel.app/og-image.png" />
@@ -53,25 +49,17 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="RideSync | Motorcycle Group Ride Tracking &amp; Navigation" />
+    <meta name="twitter:title" content="RideSync: Motorcycle Group Ride App with Live Tracking" />
     <meta
       name="twitter:description"
-      content="RideSync is an open-source Flutter app for motorcycle group rides. Track riders live on one map, follow group navigation and review every ride."
+      content="Free, open-source Android app for motorcycle group rides. See every rider live on one map, follow a shared route and replay each ride."
     />
     <meta name="twitter:image" content="https://ridesync-live.vercel.app/og-image.png" />
     <meta name="twitter:image:alt" content="RideSync — Ride Together. Stay Connected." />
 
-    <!-- Only first-screen resources are hinted. The font CSS is fetched by the
-         stylesheet below; preloading it as a style would request it twice. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="image" href="/ridesync_logo.webp" type="image/webp" fetchpriority="high" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;900&display=swap"
-      rel="stylesheet"
-    />
-
-
+    <!-- Inter is self-hosted (src/index.css). scripts/prerender.mjs adds the hints
+         that differ per page: the page's own script, and the intro logo on "/". -->
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/inter-latin-variable.woff2" crossorigin />
   </head>
   <body style="background: #000">
     <div id="root"></div>

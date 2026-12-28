@@ -9,6 +9,8 @@ export default defineConfig({
     alias: { "@": path.resolve(__dirname, "src") },
   },
   build: {
+    // Read and removed by scripts/prerender.mjs, which preloads each page's script.
+    manifest: true,
     chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {

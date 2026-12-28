@@ -2,14 +2,14 @@ import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { fadeUp, splitReveal } from "@/lib/timelines/textReveal";
 import { applySeo } from "@/lib/seo";
-import { docs, type DocBlock, type DocKey, type Paragraph } from "@/config/legal";
+import { docs, getDoc, type DocBlock, type DocKey, type Figure, type Paragraph } from "@/config/legal";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 
 const linkClass =
-  "relative text-white/85 transition-colors duration-500 ease-[var(--ease-expo)] hover:text-white " +
-  "after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-brand " +
+  "relative text-white/85 underline decoration-white/25 decoration-1 underline-offset-[5px] transition-colors duration-500 ease-[var(--ease-expo)] hover:text-white " +
+  "after:absolute after:-bottom-[3px] after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-brand " +
   "after:transition-transform after:duration-500 after:ease-[var(--ease-expo)] hover:after:scale-x-100 " +
   "focus-visible:text-white focus-visible:outline-none focus-visible:after:scale-x-100";
 
@@ -62,13 +62,32 @@ function Block({ block }: { block: DocBlock }) {
   return <Text body={block.body} />;
 }
 
+/** The top of an app screenshot, fading into the page. Reserves its space up front. */
+function Screenshot({ figure }: { figure: Figure }) {
+  return (
+    <div className="w-[240px] shrink-0 overflow-hidden rounded-t-[26px] border border-b-0 border-white/10 [mask-image:linear-gradient(#000_62%,transparent)]">
+      <img
+        src={figure.src}
+        srcSet={`${figure.small} 480w, ${figure.src} 738w`}
+        sizes="240px"
+        width={738}
+        height={1600}
+        alt={figure.alt}
+        loading="lazy"
+        decoding="async"
+        className="aspect-[240/340] w-full object-cover object-top"
+      />
+    </div>
+  );
+}
+
 /**
- * Shared shell for the Privacy Policy, Terms of Service and FAQ pages. Same
+ * Shared shell for the guides, FAQ, Privacy Policy, Terms of Service and 404 page. Same
  * dark surface, type scale, reveal timeline and footer as the landing page,
  * with the copy held in one readable column.
  */
 export default function DocumentPage({ page }: { page: DocKey }) {
-  const doc = docs[page];
+  const doc = getDoc(page);
   const rootRef = useRef<HTMLElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const eyebrowRef = useRef<HTMLParagraphElement>(null);
@@ -129,7 +148,7 @@ export default function DocumentPage({ page }: { page: DocKey }) {
     return () => ctx.revert();
   }, [doc]);
 
-  const siblings = (Object.keys(docs) as DocKey[]).filter((key) => key !== page);
+  const siblings = (Object.keys(docs) as (keyof typeof docs)[]).filter((key) => key !== page);
 
   return (
     <>
@@ -143,7 +162,7 @@ export default function DocumentPage({ page }: { page: DocKey }) {
         />
 
         <article className="relative mx-auto w-full max-w-[760px] px-6 pb-24 pt-[max(148px,22vh)] sm:px-8 lg:pb-32">
-          <p ref={eyebrowRef} data-reveal className="text-xs uppercase tracking-[0.2em] text-white/45">
+          <p ref={eyebrowRef} data-reveal className="text-xs uppercase tracking-[0.2em] text-white/50">
             {doc.eyebrow}
           </p>
 
@@ -155,7 +174,7 @@ export default function DocumentPage({ page }: { page: DocKey }) {
             {doc.title}
           </h1>
 
-          <p ref={subtitleRef} data-reveal className="mt-5 text-sm text-white/40">
+          <p ref={subtitleRef} data-reveal className="mt-5 text-sm text-white/50">
             {doc.subtitle}
           </p>
 
@@ -169,15 +188,27 @@ export default function DocumentPage({ page }: { page: DocKey }) {
             ))}
 
             {doc.sections?.map((section) => (
-              <section key={section.heading} data-doc-block data-reveal className="scroll-mt-28">
-                <h2 className="text-[17px] font-medium tracking-[-0.01em] text-white sm:text-lg">
-                  {section.heading}
-                </h2>
-                <div className="mt-4 space-y-4">
-                  {section.blocks.map((block, i) => (
-                    <Block key={i} block={block} />
-                  ))}
+              <section
+                key={section.heading}
+                data-doc-block
+                data-reveal
+                className={
+                  section.figure
+                    ? "flex scroll-mt-28 flex-col gap-8 sm:flex-row sm:items-center sm:justify-between sm:gap-12"
+                    : "scroll-mt-28"
+                }
+              >
+                <div>
+                  <h2 className="text-[17px] font-medium tracking-[-0.01em] text-white sm:text-lg">
+                    {section.heading}
+                  </h2>
+                  <div className="mt-4 space-y-4">
+                    {section.blocks.map((block, i) => (
+                      <Block key={i} block={block} />
+                    ))}
+                  </div>
                 </div>
+                {section.figure && <Screenshot figure={section.figure} />}
               </section>
             ))}
 
@@ -208,7 +239,7 @@ export default function DocumentPage({ page }: { page: DocKey }) {
               <a href="/" className="text-white/50 transition-colors duration-500 ease-[var(--ease-expo)] hover:text-white">
                 ← Back to RideSync
               </a>
-              <div className="flex flex-wrap gap-6">
+              <div className="flex flex-wrap gap-x-6 gap-y-3">
                 {siblings.map((key) => (
                   <a
                     key={key}
@@ -226,7 +257,7 @@ export default function DocumentPage({ page }: { page: DocKey }) {
 
       <Footer />
 
-      <div ref={overlayRef} aria-hidden className="pointer-events-none fixed inset-0 z-[60] bg-black" />
+      <div ref={overlayRef} aria-hidden className="page-veil pointer-events-none fixed inset-0 z-[60] bg-black" />
     </>
   );
 }

@@ -41,7 +41,7 @@ if (!container.firstChild) {
     hydrateRoot(container, <App />);
   });
 } else {
-  // Privacy, Terms and FAQ never render the story shell, so they hydrate straight
+  // Document pages never render the story shell, so they hydrate straight
   // away and never download Three.js.
   import("@/pages/DocumentPage").then(({ default: DocumentPage }) => {
     primeDocumentPage(DocumentPage);

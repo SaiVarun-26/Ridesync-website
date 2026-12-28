@@ -19,6 +19,8 @@ const ORIGIN = "https://ridesync-live.vercel.app";
 
 const routes = [
   { path: "/", file: "index.html" },
+  { path: "/features", file: "features.html" },
+  { path: "/group-riding-guide", file: "group-riding-guide.html" },
   { path: "/privacy", file: "privacy.html" },
   { path: "/terms", file: "terms.html" },
   { path: "/faq", file: "faq.html" },
@@ -169,7 +171,7 @@ for (const route of routes) {
     for (const type of ["Organization", "WebSite"]) {
       if (!graph.some((node) => node["@type"] === type)) fail(`${route.path}: JSON-LD has no ${type}`);
     }
-    const webpage = graph.find((node) => ["WebPage", "FAQPage", "SoftwareApplication"].includes(node["@type"]));
+    const webpage = graph.find((node) => ["WebPage", "FAQPage", "MobileApplication"].includes(node["@type"]));
     if (webpage && webpage.url && webpage.url !== url)
       fail(`${route.path}: JSON-LD url ${webpage.url} does not match ${url}`);
     if (webpage && !("name" in webpage) && !("description" in webpage))
@@ -184,12 +186,47 @@ for (const route of routes) {
     if (!(await routeFile(target))) fail(`${route.path}: link ${href} does not exist in the build`);
   }
 
+  // Images: in the build, sized up front, and described or marked decorative.
+  for (const [tag] of matches(html, /<img\s[^>]*>/g)) {
+    const src = decode(tag.match(/\ssrc="([^"]*)"/)?.[1] ?? "");
+    if (!src.startsWith("/") || !(await exists(path.join(dist, src))))
+      fail(`${route.path}: image ${src || tag} is not in the build`);
+    if (!/\salt="/.test(tag)) fail(`${route.path}: image ${src} has no alt attribute`);
+    if (!/\swidth="\d+"/.test(tag) || !/\sheight="\d+"/.test(tag))
+      warn(`${route.path}: image ${src} has no width and height`);
+  }
+
+  // Resource hints must point at files that exist.
+  for (const [, href] of matches(html, /<link rel="(?:modulepreload|preload|stylesheet)"[^>]*href="([^"]+)"/g)) {
+    if (!href.startsWith("/") || !(await exists(path.join(dist, href))))
+      fail(`${route.path}: hinted file ${href} is not in the build`);
+  }
+
   // Hash links must point at an id on the same page.
   for (const [, href] of matches(html, /<a\s[^>]*href="#([^"]+)"/g)) {
     const id = decode(href);
     const pattern = new RegExp(`id="${id}"|id='${id}'`);
     if (!pattern.test(html)) warn(`${route.path}: anchor #${id} has no matching id on the page`);
   }
+}
+
+// The host serves 404.html for unknown addresses: it must exist and stay unindexed.
+const notFoundFile = path.join(dist, "404.html");
+if (!(await exists(notFoundFile))) fail("404.html is missing from the build");
+else {
+  const html = await readFile(notFoundFile, "utf8");
+  if (!/noindex/.test(meta(html, "name", "robots") ?? "")) fail("404.html: robots meta must say noindex");
+  if (/rel="canonical"/.test(html)) fail("404.html: must not have a canonical");
+  if (matches(html, /<h1[\s>]/g).length !== 1) fail("404.html: want one <h1>");
+}
+
+// Clean addresses: every document page needs its rewrite and its .html redirect.
+const { redirects } = JSON.parse(await readFile(path.join(root, "vercel.json"), "utf8"));
+for (const route of routes.filter((entry) => entry.path !== "/")) {
+  if (!rewrites.some((rule) => rule.source === route.path && rule.destination === `/${route.file}`))
+    fail(`vercel.json: no rewrite for ${route.path}`);
+  if (!redirects.some((rule) => rule.source === `/${route.file}` && rule.destination === route.path))
+    fail(`vercel.json: no redirect from /${route.file}`);
 }
 
 // Sitemap must list every route, once, and only real routes.

@@ -2,6 +2,7 @@
  * Copy for the document pages. Kept as data so the page shell stays fixed and
  * every route shares the same layout and motion.
  */
+import { features, guide } from "./guides";
 
 export type InlineText = { t: string; href?: string };
 /** A paragraph is either plain text or a run of fragments, some of which link. */
@@ -11,9 +12,19 @@ export type DocBlock =
   | { kind: "text"; body: Paragraph }
   | { kind: "list"; intro?: Paragraph; items: string[] };
 
+/** An app screenshot shown beside a section. */
+export interface Figure {
+  /** Full 738x1600 screenshot. */
+  src: string;
+  /** The same screenshot at 480 px wide. */
+  small: string;
+  alt: string;
+}
+
 export interface DocSection {
   heading: string;
   blocks: DocBlock[];
+  figure?: Figure;
 }
 
 export interface FaqItem {
@@ -36,6 +47,10 @@ export interface Doc {
   metaTitle: string;
   description: string;
   path: string;
+  /** Date of the last real content change. Feeds the sitemap and structured data. */
+  updated: string;
+  /** Marks a page that is described to search engines as an article. */
+  article?: boolean;
   intro: Paragraph[];
   sections?: DocSection[];
   faqs?: FaqGroup[];
@@ -53,6 +68,7 @@ const privacy: Doc = {
   description:
     "What the RideSync website and the open-source motorcycle group ride app store, who can see your live location, and how to delete your rides.",
   path: "/privacy",
+  updated: "2026-12-28",
   intro: [
     "RideSync is an open-source Flutter app for motorcycle group rides, created by Sai Varun Tej. This page covers both this website and the Android app.",
   ],
@@ -67,8 +83,8 @@ const privacy: Doc = {
         {
           kind: "list",
           items: [
+            "Fonts, images and scripts are served by this site itself, not by other companies.",
             "Vercel hosts the site and counts visits through Vercel Analytics. The numbers are aggregated and are not used to identify you.",
-            "Fonts load from Google Fonts, so Google receives your IP address.",
             "Downloads come from GitHub.",
             "If you switch the winter effect on or off, your browser remembers the choice on your device.",
           ],
@@ -180,6 +196,7 @@ const terms: Doc = {
   description:
     "The terms that apply to the RideSync website and the open-source RideSync Flutter app for motorcycle group ride tracking and navigation.",
   path: "/terms",
+  updated: "2026-12-28",
   intro: ["These terms apply to this website and to the RideSync Android app."],
   sections: [
     {
@@ -300,6 +317,7 @@ const faq: Doc = {
   description:
     "Answers about RideSync: installing the Android app, motorcycle group ride tracking, live location sharing, ride data, offline rides and updates.",
   path: "/faq",
+  updated: "2026-12-28",
   intro: [],
   faqs: [
     {
@@ -307,7 +325,11 @@ const faq: Doc = {
       items: [
         {
           q: "What is RideSync?",
-          a: "RideSync is an open-source Flutter app for motorcycle group rides, created by Sai Varun Tej. It shows every rider on one live map, guides the group along a shared route and saves a summary of each ride.",
+          a: [
+            { t: "RideSync is an open-source Android app for motorcycle group rides, created by Sai Varun Tej. It shows every rider on one live map, guides the group along a shared route and saves a summary of each ride. See " },
+            { t: "all features", href: "/features" },
+            { t: "." },
+          ],
         },
         {
           q: "Is it free?",
@@ -426,6 +448,34 @@ const faq: Doc = {
   ],
 };
 
-export const docs = { privacy, terms, faq } as const;
+/** Every public document page, in the order the pages link to each other. */
+export const docs = { features, guide, faq, privacy, terms } as const;
 
-export type DocKey = keyof typeof docs;
+/** Served with a 404 status for unknown addresses. Never listed or indexed. */
+const notFound: Doc = {
+  eyebrow: "404",
+  title: "Page Not Found",
+  navLabel: "Not found",
+  subtitle: "There is nothing at this address",
+  metaTitle: "Page Not Found | RideSync",
+  description: "This page does not exist or has moved.",
+  path: "/404",
+  updated: "2026-12-28",
+  intro: [
+    [
+      { t: "The page may have moved, or the link may be mistyped. Start again from the " },
+      { t: "home page", href: "/" },
+      { t: ", see " },
+      { t: "what RideSync does", href: "/features" },
+      { t: " or " },
+      { t: "download the app", href: "/download" },
+      { t: "." },
+    ],
+  ],
+};
+
+export type DocKey = keyof typeof docs | "notFound";
+
+export function getDoc(key: DocKey): Doc {
+  return key === "notFound" ? notFound : docs[key];
+}

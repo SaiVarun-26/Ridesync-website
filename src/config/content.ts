@@ -3,7 +3,7 @@
 export const hero = {
   titleTop: "Ride Together.",
   titleBottom: "Stay Connected.",
-  body: "Open-source Flutter app for motorcycle group rides: live rider tracking, shared routes and ride summaries.",
+  body: "Free, open-source Android app for motorcycle group rides: live rider tracking, shared routes and ride summaries.",
 };
 
 export interface Chapter {

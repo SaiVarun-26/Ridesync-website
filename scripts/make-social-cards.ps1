@@ -17,6 +17,16 @@ $cards = @(
     Body = "Real-time rider tracking for solo rides and riding groups. Open source, Android."
   },
   @{
+    Out = "og-features.png"
+    Title = @("Motorcycle Group", "Ride Features")
+    Body = "Live rider tracking, group navigation, fuel stations, ride replay and more. Free for Android."
+  },
+  @{
+    Out = "og-guide.png"
+    Title = @("How to Plan a", "Group Ride")
+    Body = "Group size, lead and sweep riders, staggered formation, passing and fuel stops."
+  },
+  @{
     Out = "og-faq.png"
     Title = @("Frequently Asked", "Questions")
     Body = "What RideSync is, which platforms it supports, how ride data works, and how to contribute."
@@ -24,7 +34,7 @@ $cards = @(
   @{
     Out = "og-privacy.png"
     Title = @("Privacy Policy")
-    Body = "How the RideSync website handles information. No accounts, no personal data collection."
+    Body = "What the website and the app store, who can see your live location, and how to delete your rides."
   },
   @{
     Out = "og-terms.png"

@@ -22,7 +22,7 @@ const ORIGIN = `http://127.0.0.1:${PORT}`;
 const CHROME =
   process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe";
 
-const routes = ["/", "/faq", "/privacy", "/terms"];
+const routes = ["/", "/features", "/group-riding-guide", "/faq", "/privacy", "/terms"];
 const viewports = [
   { name: "mobile", width: 390, height: 844, scale: 3, mobile: true },
   { name: "desktop", width: 1440, height: 900, scale: 1, mobile: false },

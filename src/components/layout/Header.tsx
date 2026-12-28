@@ -11,7 +11,6 @@ export function Logo({ className = "", size = 38 }: { className?: string; size?:
       <img
         src="/ridesync_logo-96.png"
         alt=""
-        aria-hidden="true"
         fetchPriority="high"
         width={size}
         height={size}
@@ -51,11 +50,11 @@ export default function Header({ immediate = false }: { immediate?: boolean }) {
 
   return (
     <header ref={ref} className="fixed inset-x-0 top-0 z-40 opacity-0">
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5 lg:px-16">
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5 max-[389px]:px-4 lg:px-16">
         <a href={onHome ? "#top" : "/"} aria-label="RideSync home">
           <Logo />
         </a>
-        <nav aria-label="Primary" className="flex items-center gap-6 text-sm text-white/70">
+        <nav aria-label="Primary" className="flex items-center gap-6 text-sm text-white/70 max-[389px]:gap-3">
           <a href={site.githubUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
             GitHub
           </a>

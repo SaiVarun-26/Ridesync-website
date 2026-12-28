@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* Inter, self-hosted: one variable file for every weight on the site. Latin only,
+   the same range Google Fonts served. Licence: assets/fonts/LICENSE.txt. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/inter-latin-variable.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @theme {
   --color-brand: #7c4dff;
   --color-rider-pink: #ff4d9d;
@@ -23,6 +35,14 @@ body {
   background: #000;
   overflow-x: hidden;
   font-family: var(--font-sans);
+}
+
+/* Headline lines rise from behind a mask that is exactly one line tall, which cut
+   off the tails of g, p and y. This gives the mask room for them; the negative
+   margin takes the space back, so the layout and the motion stay the same. */
+.split-line-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 
 /* Lenis */
@@ -58,6 +78,18 @@ html.lenis body {
    prerendered copy stays visible to crawlers and to anyone without JavaScript. */
 .js [data-reveal] {
   visibility: hidden;
+}
+
+/* Without JavaScript nothing would lift the page veil or bring in the header and
+   buttons, so they are shown from the start. */
+html:not(.js) .page-veil {
+  display: none;
+}
+html:not(.js) header {
+  opacity: 1;
+}
+html:not(.js) .invisible {
+  visibility: visible;
 }
 
 @media (prefers-reduced-motion: reduce) {

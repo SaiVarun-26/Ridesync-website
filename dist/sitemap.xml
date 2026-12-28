@@ -1,27 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ridesync-live.vercel.app/</loc>
     <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ridesync-live.vercel.app/features</loc>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://ridesync-live.vercel.app/assets/group_ride-TMtPYZap.webp</image:loc></image:image>
+    <image:image><image:loc>https://ridesync-live.vercel.app/assets/guided_or_free_roam-GIH72tKS.webp</image:loc></image:image>
+    <image:image><image:loc>https://ridesync-live.vercel.app/assets/history_card_2-CjP0phUU.webp</image:loc></image:image>
+    <image:image><image:loc>https://ridesync-live.vercel.app/assets/home-DMInqJDT.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ridesync-live.vercel.app/group-riding-guide</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://ridesync-live.vercel.app/faq</loc>
     <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ridesync-live.vercel.app/privacy</loc>
     <lastmod>2026-12-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://ridesync-live.vercel.app/terms</loc>
     <lastmod>2026-12-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
   </url>
 </urlset>

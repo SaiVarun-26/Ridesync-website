@@ -28,11 +28,19 @@ export const SCREENS = [
   { id: "flex_card", file: "flex_card.webp", kind: "fade" },
 ] as const;
 
-const urls = import.meta.glob("/screenshots/*.webp", {
-  eager: true,
-  query: "?url",
-  import: "default",
-}) as Record<string, string>;
+// Vite publishes every file this matches, so screens the phone never shows are
+// left out: they would be public downloads that no page uses.
+const urls = import.meta.glob(
+  [
+    "/screenshots/*.webp",
+    "!/screenshots/{profile,guided_roam_pick_location,start_guided_ride,history_card_2}.webp",
+  ],
+  {
+    eager: true,
+    query: "?url",
+    import: "default",
+  },
+) as Record<string, string>;
 
 const urlFor = (file: string) => urls[`/screenshots/${file}`];
 
