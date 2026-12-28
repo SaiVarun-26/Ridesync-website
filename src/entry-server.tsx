@@ -135,7 +135,7 @@ function structuredData(path: string) {
       isPartOf: { "@id": SITE_ID },
       publisher: { "@id": ORG_ID },
       inLanguage: "en",
-      mainEntity: (docs.faq.faqs ?? []).map(faqEntity),
+      mainEntity: (docs.faq.faqs ?? []).flatMap((group) => group.items).map(faqEntity),
     });
   }
 

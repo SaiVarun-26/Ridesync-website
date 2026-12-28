@@ -289,7 +289,7 @@ export default function Footer() {
             <p>© 2026 RideSync</p>
             <div className="space-y-1.5 sm:text-right">
               <p>Designed &amp; Developed by {site.author}</p>
-              <p className="text-white/30">Built with Flutter • FastAPI • React • GSAP</p>
+              <p className="text-white/30">Built with Flutter • Firebase • React • GSAP</p>
             </div>
           </div>
         </div>

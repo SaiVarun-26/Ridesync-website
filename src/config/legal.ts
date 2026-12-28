@@ -21,6 +21,11 @@ export interface FaqItem {
   a: Paragraph;
 }
 
+export interface FaqGroup {
+  title: string;
+  items: FaqItem[];
+}
+
 export interface Doc {
   eyebrow: string;
   title: string;
@@ -33,7 +38,7 @@ export interface Doc {
   path: string;
   intro: Paragraph[];
   sections?: DocSection[];
-  faqs?: FaqItem[];
+  faqs?: FaqGroup[];
 }
 
 const email = "k.saivaruntej@gmail.com";
@@ -295,83 +300,128 @@ const faq: Doc = {
   description:
     "Answers about RideSync: installing the Android app, motorcycle group ride tracking, live location sharing, ride data, offline rides and updates.",
   path: "/faq",
-  intro: [
-    "RideSync is an open-source Flutter app for motorcycle group rides. It shares live rider locations, gives the group one navigation view and keeps the record of every ride.",
-  ],
+  intro: [],
   faqs: [
     {
-      q: "What is RideSync?",
-      a: "RideSync is an open-source Flutter app for motorcycle group rides. It gives live rider tracking, group navigation and a summary of every ride.",
-    },
-    {
-      q: "How do I download and install it?",
-      a: [
-        { t: "Tap " },
-        { t: "Download", href: "/download" },
-        { t: " and the latest APK downloads straight away. Open it on your Android phone, allow installing from this source if asked, then sign in and allow location and notifications. Older versions are on " },
-        { t: "GitHub Releases", href: `${repo}/releases` },
-        { t: "." },
+      title: "Getting started",
+      items: [
+        {
+          q: "What is RideSync?",
+          a: "RideSync is an open-source Flutter app for motorcycle group rides, created by Sai Varun Tej. It shows every rider on one live map, guides the group along a shared route and saves a summary of each ride.",
+        },
+        {
+          q: "Is it free?",
+          a: [
+            { t: "Yes, completely. The code is public on " },
+            { t: "GitHub", href: repo },
+            { t: " under the MIT License." },
+          ],
+        },
+        {
+          q: "Which phones does it work on?",
+          a: "Android phones. There is no iOS version yet.",
+        },
+        {
+          q: "How do I install it?",
+          a: [
+            { t: "Download", href: "/download" },
+            { t: " the latest APK and open it on your phone. RideSync is not on Google Play, so Android asks you to allow the install. Then sign in with Google and allow location and notifications." },
+          ],
+        },
+        {
+          q: "How do I update it?",
+          a: [
+            { t: "Download the latest APK and install it over your current version. If you still have version 1.0.0, uninstall it first. Its rides cannot be carried over. The " },
+            { t: "release notes", href: `${repo}/releases` },
+            { t: " list what changed." },
+          ],
+        },
+        {
+          q: "Do I need an account?",
+          a: "Yes. You sign in with Google, which restores your rides on any phone. You choose the rider name that others see.",
+        },
       ],
     },
     {
-      q: "How do I update RideSync?",
-      a: "Download the latest APK and install it over the version you have. Version 1.0.0 is the exception: uninstall it first. Rides saved in 1.0.0 cannot be carried over.",
-    },
-    {
-      q: "Which platforms are supported?",
-      a: "RideSync runs on Android today. An iOS build is not available yet.",
-    },
-    {
-      q: "Is RideSync free?",
-      a: "Yes. RideSync is completely free and open source under the MIT License. The code is public on GitHub.",
-    },
-    {
-      q: "Do I need an account?",
-      a: "Yes. You sign in with Google, which restores your rides on any phone. You choose the rider name that others see.",
-    },
-    {
-      q: "How does motorcycle group ride tracking work?",
-      a: "One rider hosts a ride room and shares its six-character code. Every rider who joins appears on the same live map, so the whole group sees where the others are while the ride runs.",
-    },
-    {
-      q: "Can I use RideSync for solo rides?",
-      a: "Yes. A solo ride needs no lobby and no one to invite. Choose guided navigation along a route or free roam, then track the ride as it happens.",
-    },
-    {
-      q: "Who can see my location?",
-      a: "Only the riders in your group ride, and only while you are riding in it. Your live position is removed when you finish, leave or lose connection. The route you rode stays in the group's ride summary.",
-    },
-    {
-      q: "What if I forget to end a ride?",
-      a: "After five minutes without moving, RideSync asks if the ride is over. With no answer in 15 seconds, it ends and saves the ride. Pause the ride for longer breaks.",
-    },
-    {
-      q: "Does RideSync work offline?",
-      a: "Partly. Maps, search, routes and group tracking need a connection. A ride finished offline is saved on your phone and uploads when you are back online.",
-    },
-    {
-      q: "What data does RideSync store?",
-      a: [
-        { t: "The app stores your account details and your rides, including routes and speeds. This website stores none of that. The " },
-        { t: "Privacy Policy", href: "/privacy" },
-        { t: " lists everything." },
+      title: "Riding",
+      items: [
+        {
+          q: "How does motorcycle group ride tracking work?",
+          a: "One rider hosts a ride and shares its six-character code. Everyone who joins appears on the same live map, so the group can see where each rider is.",
+        },
+        {
+          q: "How many riders can join?",
+          a: "Up to 16 can start together, each with their own color. More can join once the ride is under way, and they show in a neutral color.",
+        },
+        {
+          q: "Can friends join after the ride starts?",
+          a: "Yes. They enter the code and appear on everyone's map straight away. Joining closes when the host ends the ride.",
+        },
+        {
+          q: "Can I ride solo?",
+          a: "Yes. Choose a guided route or free roam and start riding. There is no code to share.",
+        },
+        {
+          q: "What if I forget to end a ride?",
+          a: "After five minutes without moving, RideSync asks if the ride is over. With no answer in 15 seconds, it ends and saves the ride. For longer breaks, tap Pause.",
+        },
+        {
+          q: "Does it work offline?",
+          a: "Partly. Maps, search, routes and group tracking need a connection. A ride finished offline is saved on your phone and uploads when you are back online.",
+        },
       ],
     },
     {
-      q: "Can I delete my rides?",
-      a: "Yes, from your ride history in the app. A deleted group ride leaves your history but stays available to the other riders.",
-    },
-    {
-      q: "Can I contribute?",
-      a: [
-        { t: "Yes. Contributions, bug reports and feature requests are welcome through " },
-        { t: "GitHub", href: repo },
-        { t: "." },
+      title: "Your data",
+      items: [
+        {
+          q: "Who can see my location?",
+          a: "Only the riders in your group ride, and only while you are riding in it. Your live position is removed when you finish, leave or lose connection. The route you rode stays in the group's ride summary.",
+        },
+        {
+          q: "Why does it ask for location all the time?",
+          a: "So your ride keeps recording when the screen is off or another app is open. RideSync records your route only during a ride.",
+        },
+        {
+          q: "What data does RideSync store?",
+          a: [
+            { t: "Your account details and your rides, including routes and speeds. The " },
+            { t: "Privacy Policy", href: "/privacy" },
+            { t: " has the full list." },
+          ],
+        },
+        {
+          q: "Can I delete my rides or account?",
+          a: [
+            { t: "You can delete any ride from your history in the app. A deleted group ride stays available to the other riders. To have your account removed, write to " },
+            { t: email, href: `mailto:${email}` },
+            { t: "." },
+          ],
+        },
       ],
     },
     {
-      q: "Who built RideSync?",
-      a: "RideSync was created by Sai Varun Tej.",
+      title: "Help",
+      items: [
+        {
+          q: "How do I report a bug or ask a question?",
+          a: [
+            { t: "Open an issue on " },
+            { t: "GitHub", href: `${repo}/issues` },
+            { t: " or write to " },
+            { t: email, href: `mailto:${email}` },
+            { t: "." },
+          ],
+        },
+        {
+          q: "Can I contribute?",
+          a: [
+            { t: "Yes. Code, bug reports and ideas are all welcome. The " },
+            { t: "contributing guide", href: `${repo}/blob/main/CONTRIBUTING.md` },
+            { t: " explains how to start." },
+          ],
+        },
+      ],
     },
   ],
 };

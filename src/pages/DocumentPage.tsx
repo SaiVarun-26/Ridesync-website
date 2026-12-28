@@ -181,20 +181,25 @@ export default function DocumentPage({ page }: { page: DocKey }) {
               </section>
             ))}
 
-            {doc.faqs && (
-              <div className="divide-y divide-white/10 border-t border-white/10">
-                {doc.faqs.map((item) => (
-                  <section key={item.q} data-doc-block data-reveal className="py-7 sm:py-8">
-                    <h2 className="text-[15px] font-medium tracking-[-0.01em] text-white sm:text-lg">
-                      {item.q}
-                    </h2>
-                    <div className="mt-3">
-                      <Text body={item.a} />
-                    </div>
-                  </section>
-                ))}
+            {doc.faqs?.map((group) => (
+              <div key={group.title}>
+                <h2 data-doc-block data-reveal className="text-xs uppercase tracking-[0.2em] text-white/50">
+                  {group.title}
+                </h2>
+                <div className="mt-6 divide-y divide-white/10 border-t border-white/10">
+                  {group.items.map((item) => (
+                    <section key={item.q} data-doc-block data-reveal className="py-7 sm:py-8">
+                      <h3 className="text-[15px] font-medium tracking-[-0.01em] text-white sm:text-lg">
+                        {item.q}
+                      </h3>
+                      <div className="mt-3">
+                        <Text body={item.a} />
+                      </div>
+                    </section>
+                  ))}
+                </div>
               </div>
-            )}
+            ))}
           </div>
 
           <nav aria-label="More about RideSync" className="mt-20 lg:mt-24">
