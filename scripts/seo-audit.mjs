@@ -24,6 +24,14 @@ const routes = [
   { path: "/faq", file: "faq.html" },
 ];
 
+/** Paths answered by a serverless function (vercel.json rewrites to /api/...). */
+const { rewrites } = JSON.parse(await readFile(path.join(root, "vercel.json"), "utf8"));
+const functions = new Map(
+  rewrites
+    .filter((rule) => rule.destination.startsWith("/api/"))
+    .map((rule) => [rule.source, path.join(root, `${rule.destination.slice(1)}.js`)]),
+);
+
 const errors = [];
 const warnings = [];
 const fail = (message) => errors.push(message);
@@ -60,6 +68,7 @@ async function exists(file) {
 
 /** "/privacy" -> dist/privacy.html or dist/privacy/index.html */
 async function routeFile(urlPath) {
+  if (functions.has(urlPath)) return exists(functions.get(urlPath));
   const clean = urlPath.replace(/\/+$/, "");
   if (clean === "") return exists(path.join(dist, "index.html"));
   if (await exists(path.join(dist, `${clean.slice(1)}.html`))) return true;

@@ -389,8 +389,9 @@ export default function Intro() {
 
     const onSkip = () => {
       if (done) return;
-      tl.kill();
-      gsap.killTweensOf([skip, S, z, phone, logo]);
+      tl.kill(); // also ends the intro's own phone tweens
+      // Never kill tweens of `phone` here: the scroll timelines animate it too.
+      gsap.killTweensOf([skip, S, z, logo]);
       canvasOn = false;
       canvas.style.opacity = "0";
       gsap.to([skip, logo], { opacity: 0, duration: 0.3 });

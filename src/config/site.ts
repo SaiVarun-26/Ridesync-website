@@ -9,9 +9,10 @@ export const site = {
   author: "Sai Varun",
   /** Full name, used by structured data. */
   founder: "Sai Varun Tej",
-  /** Latest release, in structured data and the Download buttons. */
+  /** Latest release, shown in structured data. */
   version: "1.1.0",
-  apkUrl: `${repo}/releases/tag/v1.1.0`,
+  /** Downloads the newest release's APK directly (see api/download.js). */
+  apkUrl: "/download",
   githubUrl: "https://github.com/SaiVarun-26/Ridesync",
   /** The author's GitHub profile, used by the footer's Connect column. */
   profileUrl: "https://github.com/SaiVarun-26",

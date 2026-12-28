@@ -68,7 +68,7 @@ export default function FinalCta() {
         </h2>
       </div>
       <div ref={actionsRef} className="mt-10 flex flex-wrap items-center justify-center gap-3">
-        <Button href={site.apkUrl} variant="primary" className="invisible">
+        <Button href={site.apkUrl} variant="primary" className="invisible" external={false}>
           <DownloadIcon />
           Download RideSync
         </Button>

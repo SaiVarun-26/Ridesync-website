@@ -99,7 +99,7 @@ function softwareApplication() {
     operatingSystem: "Android",
     softwareVersion: site.version,
     url: `${ORIGIN}/`,
-    downloadUrl: site.apkUrl,
+    downloadUrl: `${ORIGIN}${site.apkUrl}`,
     author,
     creator: author,
     publisher: { "@id": ORG_ID },

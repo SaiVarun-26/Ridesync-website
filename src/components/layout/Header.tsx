@@ -61,8 +61,6 @@ export default function Header({ immediate = false }: { immediate?: boolean }) {
           </a>
           <a
             href={site.apkUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className="rounded-full bg-white px-4 py-1.5 font-medium text-black transition-[transform,box-shadow] duration-300 ease-[var(--ease-expo)] hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-[0_10px_24px_-10px_rgba(0,0,0,0.9)] active:translate-y-0 active:scale-[0.98]"
           >
             Download

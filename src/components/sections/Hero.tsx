@@ -93,7 +93,7 @@ export default function Hero() {
             {hero.body}
           </p>
           <div ref={actionsRef} className="flex flex-wrap items-center justify-center gap-3">
-            <Button href={site.apkUrl} variant="primary" className="invisible">
+            <Button href={site.apkUrl} variant="primary" className="invisible" external={false}>
               <DownloadIcon />
               Download App
             </Button>

@@ -8,6 +8,7 @@
     { "source": "/faq.html", "destination": "/faq", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/download", "destination": "/api/download" },
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/terms", "destination": "/terms.html" },
     { "source": "/faq", "destination": "/faq.html" }
