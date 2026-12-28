@@ -1,9 +1,16 @@
 import { FRONT_Z, SCREEN_H, SCREEN_W } from "@/lib/phone/model";
 
 /**
- * Where the RideSync logo sits on the sign-in screenshot (google_signin.jpeg,
- * 738 x 1600). Measured from the image: the ring spans x 54..161 and y 584..691.
- * Expressed in the phone's own model units, relative to the centre of the glass.
+ * Where the RideSync logo sits on the sign-in screenshot (google_signin.webp,
+ * 738 x 1600). Expressed in the phone's own model units, relative to the centre of
+ * the glass.
+ *
+ * The app draws its own version of the mark, which has a slightly different shape
+ * from the official artwork, so the two can never line up. The screenshot therefore
+ * carries the official artwork (public/ridesync_logo.webp), centred on this spot at
+ * this size and trimmed by half a pixel, so its soft edge stays hidden behind the
+ * crisp logo of the intro. A new sign-in screenshot needs the same, or the intro
+ * shows a double logo while it zooms out.
  */
 const IMG_W = 738;
 const IMG_H = 1600;

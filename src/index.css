@@ -10,6 +10,9 @@
 }
 
 html {
+  /* Keeps the scrollbar's space free while the intro locks scrolling, so the page
+     does not move sideways when scrolling is unlocked. */
+  scrollbar-gutter: stable;
   background: #000;
   color: #fff;
   -webkit-font-smoothing: antialiased;

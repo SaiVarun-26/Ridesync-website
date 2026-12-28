@@ -16,21 +16,35 @@ const VISIBLE_H = 2 * Math.tan((FOV / 2) * (Math.PI / 180)) * CAM_Z;
  */
 const LOGO_PURPLE = "#7f1afa";
 const RING_OUTER = 0.8588;
-const RING_R = 0.388; // centre line of the ring stroke
-const RING_STROKE = 0.0827;
 const RING_START = -15; // degrees, the round end of the ring
 const RING_SWEEP = 296; // the ring is open at the top right
-const BALL_R = 0.0797;
-const BALL_DIST = 0.366;
-const BALL_ANGLE = -71; // where the white dot rests
-const CORE_R = 0.0727;
-const CORE_DX = -0.011;
-const CORE_DY = 0.014;
+/**
+ * The ring in the artwork is not a perfect circle: its radius and its thickness
+ * change slightly along the way. Both are measured at even steps from RING_START to
+ * the open end, so the drawn ring has exactly the shape of the artwork it becomes.
+ */
+const RING_R = [0.3783, 0.3768, 0.3761, 0.3756, 0.378, 0.3825, 0.3878, 0.3919, 0.3932, 0.3935, 0.3906, 0.3815, 0.3692, 0.3613, 0.3594, 0.3609, 0.3619];
+const RING_W = [0.1045, 0.1045, 0.0974, 0.0919, 0.0872, 0.0843, 0.0827, 0.0827, 0.0856, 0.0882, 0.0852, 0.0804, 0.0776, 0.0769, 0.0773, 0.0779, 0.0781];
+const CAP_R = 0.0603; // the round end itself, a little wider than the ring
+const CAP_DIST = 0.3694;
+const CAP_ANGLE = -14.8;
+const BALL_R = 0.0799;
+const BALL_DIST = 0.3654;
+const BALL_ANGLE = -70.85; // where the white dot rests
+const CORE_R = 0.0735;
+const CORE_DX = -0.0103;
+const CORE_DY = 0.015;
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const rad = (d: number) => (d * Math.PI) / 180;
+/** Reads a table of even steps at 0..1. */
+const along = (table: number[], t: number) => {
+  const p = clamp(t, 0, 1) * (table.length - 1);
+  const i = Math.min(Math.floor(p), table.length - 2);
+  return lerp(table[i], table[i + 1], p - i);
+};
 const hexToRgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 
 const N = 120; // points in the trail
@@ -98,9 +112,13 @@ export default function Intro() {
     let W = window.innerWidth;
     let H = window.innerHeight;
     let dpr = 1;
+    // The phone is laid out in window pixels, but a scrollbar makes its canvas a
+    // little narrower than the window. The logo follows the same ratio.
+    let fitX = 1;
     const fit = () => {
       W = window.innerWidth;
       H = window.innerHeight;
+      fitX = root.clientWidth / W;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
@@ -168,7 +186,8 @@ export default function Intro() {
 
     const ringPos = (uu: number, cx: number, cy: number): [number, number] => {
       const a = rad(RING_START + uu * RING_SWEEP);
-      return [cx + RING_R * M * Math.cos(a), cy + RING_R * M * Math.sin(a)];
+      const r = along(RING_R, uu) * M;
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
     };
 
     let canvasOn = true;
@@ -194,12 +213,11 @@ export default function Intro() {
       const camY = roadY(S.s) - ty;
 
       const L = Math.min(S.s, H);
-      const folded = S.m >= 0.999;
 
       ctx.lineJoin = "round";
 
       // ---- trail (becomes the ring) ----
-      if (!folded && L > 1) {
+      if (L > 1) {
         const pts: [number, number][] = [];
         for (let i = 0; i < N; i++) {
           const uu = i / (N - 1);
@@ -215,7 +233,7 @@ export default function Intro() {
           const e = easeInOut(clamp(S.m * (1 + FOLD_STAGGER) - (1 - um) * FOLD_STAGGER, 0, 1));
           const fade = Math.pow(um, 1.4) * 0.95;
           const a = lerp(fade, 1, e) * S.appear;
-          const wd = lerp(8.5 * u * (0.5 + 0.5 * um), RING_STROKE * M, e);
+          const wd = lerp(8.5 * u * (0.5 + 0.5 * um), along(RING_W, um) * M, e);
           ctx.lineCap = e > 0.5 ? "round" : "butt";
           ctx.beginPath();
           ctx.moveTo(pts[i - 1][0], pts[i - 1][1]);
@@ -230,13 +248,16 @@ export default function Intro() {
           ctx.lineWidth = wd;
           ctx.stroke();
         }
-      } else if (folded) {
-        ctx.lineCap = "round";
-        ctx.strokeStyle = purple(1);
-        ctx.lineWidth = RING_STROKE * M;
-        ctx.beginPath();
-        ctx.arc(cx, cy, RING_R * M, rad(RING_START), rad(RING_START + RING_SWEEP));
-        ctx.stroke();
+        // The round end of the ring, last to arrive.
+        const eCap = easeInOut(clamp(S.m * (1 + FOLD_STAGGER) - FOLD_STAGGER, 0, 1));
+        if (eCap > 0) {
+          const capX = cx + CAP_DIST * M * Math.cos(rad(CAP_ANGLE));
+          const capY = cy + CAP_DIST * M * Math.sin(rad(CAP_ANGLE));
+          ctx.fillStyle = purple(eCap * S.appear);
+          ctx.beginPath();
+          ctx.arc(lerp(roadX(S.s - L) - camX, capX, eCap), lerp(roadY(S.s - L) - camY, capY, eCap), CAP_R * M * eCap, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       // ---- the rider, which becomes the white dot ----
@@ -298,7 +319,7 @@ export default function Intro() {
       const px = logoTrack.d > 1 ? logoTrack.x : W / 2;
       const py = logoTrack.d > 1 ? logoTrack.y : H / 2;
       const sc = d / RING_OUTER / M;
-      logo.style.transform = `translate3d(${px - M / 2}px, ${py - M / 2}px, 0) scale(${sc})`;
+      logo.style.transform = `translate3d(${px * fitX - M / 2}px, ${py - M / 2}px, 0) scale(${sc * fitX}, ${sc})`;
     };
 
     const frame = () => {
@@ -318,6 +339,7 @@ export default function Intro() {
       handedOff = true;
       markIntroDone();
       unlockScroll();
+      fitX = root.clientWidth / W; // the scrollbar may have just appeared
     };
     const complete = () => {
       if (done) return;
