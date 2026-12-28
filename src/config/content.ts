@@ -19,63 +19,53 @@ export interface Chapter {
 }
 
 /**
- * The story. Screen indices follow SCREENS in lib/phone/screens.ts:
- * 0 sign in, 1 home, 2 group, 3 join, 4 loading, 5 pick location, 6 guided or free,
- * 7 route, 8 live ride, 9 start ride, 10 complete, 11-12 history, 13 profile, 14 flex card.
+ * The story, in the order a group ride happens. Screen indices follow SCREENS in
+ * lib/phone/screens.ts:
+ * 0 sign in, 1 home, 2 lobby, 3 join, 4 guided or free, 5 getting ready, 6 live ride,
+ * 7 fuel and pause, 8 complete, 9 history, 10 share card.
  * The hero shows screen 0.
  */
 export const chapters = {
-  home: {
-    screens: [1],
-    eyebrow: "Home",
-    title: "Everything starts here.",
-    line: "Solo, host or join. One tap.",
+  host: {
+    screens: [1, 2],
+    captions: ["Tap Host Ride.", "Your lobby is open."],
+    eyebrow: "Host",
+    title: "Host a ride.",
+    line: "Open a room and get a six-character code.",
   },
-  group: {
-    screens: [2, 3, 4],
-    captions: ["Host a room.", "Join with a code.", "Get ready together."],
-    eyebrow: "Group rides",
-    title: "Ride together in real time.",
-    line: "Share a code. Riders tracked live.",
+  invite: {
+    screens: [3],
+    eyebrow: "Invite",
+    title: "Invite your friends.",
+    line: "They enter the code, pick a color and they're in.",
   },
-  solo: {
-    screens: [5, 6, 7, 8, 9],
-    captions: ["Search or drop a pin.", "Guided or free roam.", "Follow the route.", "Turn by turn.", "Slide to start."],
-    eyebrow: "Solo rides",
-    title: "Press Ride. Start exploring.",
-    line: "Guided or free. No setup.",
+  route: {
+    screens: [4],
+    eyebrow: "Route",
+    title: "Guided or free roam.",
+    line: "Share one turn-by-turn route, or ride with no destination.",
   },
-  complete: {
-    screens: [10],
-    eyebrow: "Finish",
-    title: "Every ride ends well.",
-    line: "A small celebration, then your stats.",
+  ride: {
+    screens: [5, 6],
+    captions: ["Everyone's ready.", "The next turn, always in view."],
+    eyebrow: "Ride together",
+    title: "Everyone on one map.",
+    line: "Live positions and the gaps between riders.",
   },
-  history: {
-    screens: [11, 12],
-    captions: ["Replay the route.", "See every moment."],
+  finish: {
+    screens: [7, 8],
+    captions: ["Fuel and Pause, one tap.", "Saved automatically."],
+    eyebrow: "On the road",
+    title: "Refuel. Pause. Finish.",
+    line: "See fuel on the map. Park up and RideSync offers to finish.",
+  },
+  summary: {
+    screens: [9, 10],
+    captions: ["Open any ride.", "Share the card."],
     drift: 0.05,
-    eyebrow: "Ride history",
-    title: "Every ride becomes a memory.",
-    line: "Route history, saved per ride.",
-  },
-  profile: {
-    screens: [13],
-    eyebrow: "Profile",
-    title: "Your riding, in numbers.",
-    line: "Totals and records, always synced.",
-  },
-  flex: {
-    screens: [14],
-    eyebrow: "Share",
-    title: "Flex the ride.",
-    line: "One card with the route and the stats.",
-  },
-  open: {
-    screens: [14],
-    eyebrow: "Open source",
-    title: "Built by riders. Built for riders.",
-    line: "Flutter • Riverpod • Firebase • OSRM • Photon",
+    eyebrow: "Ride summary",
+    title: "Every ride, kept.",
+    line: "Route, top speed and ride score, saved to your account.",
   },
 } satisfies Record<string, Chapter>;
 export const cta = {

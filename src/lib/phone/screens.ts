@@ -19,16 +19,12 @@ export const SCREENS = [
   { id: "home", file: "home.webp", kind: "fade" },
   { id: "group_ride", file: "group_ride.webp", kind: "fade" },
   { id: "join_ride", file: "join_ride.webp", kind: "slide" },
-  { id: "ride_loading", file: "ride_loading.webp", kind: "fade" },
-  { id: "guided_roam_pick_location", file: "guided_roam_pick_location.webp", kind: "fade" },
   { id: "guided_or_free_roam", file: "guided_or_free_roam.webp", kind: "fade" },
-  { id: "guided_route", file: "guided_route.webp", kind: "fade" },
+  { id: "ride_loading", file: "ride_loading.webp", kind: "fade" },
   { id: "guided_route_2", file: "guided_route_2.webp", kind: "fade" },
-  { id: "start_guided_ride", file: "start_guided_ride.webp", kind: "fade" },
+  { id: "guided_route", file: "guided_route.webp", kind: "fade" },
   { id: "ride_complete", file: "ride_complete.webp", kind: "fade" },
   { id: "history_card", file: "history_card.webp", kind: "fade" },
-  { id: "history_card_2", file: "history_card_2.webp", kind: "fade" },
-  { id: "profile", file: "profile.webp", kind: "fade" },
   { id: "flex_card", file: "flex_card.webp", kind: "fade" },
 ] as const;
 

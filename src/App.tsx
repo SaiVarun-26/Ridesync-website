@@ -3,9 +3,7 @@ import Hero from "@/components/sections/Hero";
 import Feature from "@/components/sections/Feature";
 import FinalCta from "@/components/sections/FinalCta";
 import Footer from "@/components/layout/Footer";
-import Button, { GithubIcon } from "@/components/ui/Button";
 import { chapters } from "@/config/content";
-import { site } from "@/config/site";
 import { getRoute } from "@/lib/route";
 import { loadExperience, primedExperience } from "@/lib/experienceChunk";
 import { loadDocumentPage, primedDocumentPage } from "@/lib/documentChunk";
@@ -38,19 +36,12 @@ export default function App() {
     <Suspense fallback={null}>
       <Experience>
         <Hero />
-        <Feature pose="home" chapter={chapters.home} />
-        <Feature pose="group" chapter={chapters.group} />
-        <Feature pose="solo" chapter={chapters.solo} />
-        <Feature pose="complete" chapter={chapters.complete} />
-        <Feature pose="history" chapter={chapters.history} />
-        <Feature pose="profile" chapter={chapters.profile} />
-        <Feature pose="flex" chapter={chapters.flex} />
-        <Feature pose="open" chapter={chapters.open} heightVh={150}>
-          <Button href={site.githubUrl} variant="primary">
-            <GithubIcon />
-            View on GitHub
-          </Button>
-        </Feature>
+        <Feature pose="host" chapter={chapters.host} />
+        <Feature pose="invite" chapter={chapters.invite} />
+        <Feature pose="route" chapter={chapters.route} />
+        <Feature pose="ride" chapter={chapters.ride} />
+        <Feature pose="finish" chapter={chapters.finish} />
+        <Feature pose="summary" chapter={chapters.summary} />
         <FinalCta />
         <Footer />
       </Experience>

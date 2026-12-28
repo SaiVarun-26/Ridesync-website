@@ -14,8 +14,8 @@ const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Product",
     links: [
-      { label: "Features", href: "#home" },
-      { label: "How It Works", href: "#group" },
+      { label: "Features", href: "#ride" },
+      { label: "How It Works", href: "#host" },
       { label: "Download", href: site.apkUrl },
     ],
   },

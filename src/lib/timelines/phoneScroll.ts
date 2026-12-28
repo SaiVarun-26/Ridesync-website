@@ -17,7 +17,7 @@ function lastScreen(id: PoseId, fallback: number) {
  * cross-fade all live on the same timeline, so they stay in sync.
  */
 
-export type PoseId = "hero" | "home" | "group" | "solo" | "complete" | "history" | "profile" | "flex" | "open" | "cta";
+export type PoseId = "hero" | "host" | "invite" | "route" | "ride" | "finish" | "summary" | "cta";
 
 interface Pose {
   x: number;
@@ -30,7 +30,7 @@ interface Pose {
   parallax: number;
 }
 
-export const POSE_ORDER: PoseId[] = ["hero", "home", "group", "solo", "complete", "history", "profile", "flex", "open", "cta"];
+export const POSE_ORDER: PoseId[] = ["hero", "host", "invite", "route", "ride", "finish", "summary", "cta"];
 
 const pose = (p: Partial<Pose> & Pick<Pose, "screen">): Pose => ({
   x: 0,
@@ -50,15 +50,13 @@ const pose = (p: Partial<Pose> & Pick<Pose, "screen">): Pose => ({
  */
 const desktop: Record<PoseId, Pose> = {
   hero: pose({ screen: 0, h: 0.47, y: -0.03, parallax: 1 }),
-  home: pose({ screen: 1, x: 0.2, rotY: -0.45, rotX: 0.05 }),
-  group: pose({ screen: 2, x: 0.2, rotY: -0.12, rotX: -0.03 }),
-  solo: pose({ screen: 5, x: 0.2, rotY: -0.4, rotX: 0.04 }),
-  complete: pose({ screen: 10, x: 0.2, rotY: -0.15, rotX: 0 }),
-  history: pose({ screen: 11, x: 0.2, rotY: -0.4, rotX: 0.04 }),
-  profile: pose({ screen: 13, x: 0.2, rotY: -0.2, rotX: -0.02 }),
-  flex: pose({ screen: 14, x: 0.2, rotY: -0.3, rotX: 0.03 }),
-  open: pose({ screen: 14, x: 0.2, rotY: -0.2, rotX: 0 }),
-  cta: pose({ screen: 14, x: 0, h: 0.34, y: 0.06, rotY: 3.4, rotX: 0.2, opacity: 0, parallax: 0 }),
+  host: pose({ screen: 1, x: 0.2, rotY: -0.45, rotX: 0.05 }),
+  invite: pose({ screen: 3, x: 0.2, rotY: -0.12, rotX: -0.03 }),
+  route: pose({ screen: 4, x: 0.2, rotY: -0.4, rotX: 0.04 }),
+  ride: pose({ screen: 5, x: 0.2, rotY: -0.15, rotX: 0 }),
+  finish: pose({ screen: 7, x: 0.2, rotY: -0.4, rotX: 0.04 }),
+  summary: pose({ screen: 9, x: 0.2, rotY: -0.2, rotX: 0 }),
+  cta: pose({ screen: 10, x: 0, h: 0.34, y: 0.06, rotY: 3.4, rotX: 0.2, opacity: 0, parallax: 0 }),
 };
 
 /** Phone above, text below. Used for tablets and phones. */
@@ -106,15 +104,13 @@ function stackedPoses(): Record<PoseId, Pose> {
 
   return {
     hero: stackedHero,
-    home: chapter(1, -0.3),
-    group: chapter(2, 0.2),
-    solo: chapter(5, -0.3),
-    complete: chapter(10, 0.2),
-    history: chapter(11, -0.3),
-    profile: chapter(13, 0.2),
-    flex: chapter(14, -0.3),
-    open: chapter(14, 0.2),
-    cta: pose({ screen: 14, h: 0.26, y: 0.2, rotY: 3.4, rotX: 0.2, opacity: 0, parallax: 0 }),
+    host: chapter(1, -0.3),
+    invite: chapter(3, 0.2),
+    route: chapter(4, -0.3),
+    ride: chapter(5, 0.2),
+    finish: chapter(7, -0.3),
+    summary: chapter(9, 0.2),
+    cta: pose({ screen: 10, h: 0.26, y: 0.2, rotY: 3.4, rotX: 0.2, opacity: 0, parallax: 0 }),
   };
 }
 
